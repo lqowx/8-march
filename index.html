@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Для моєї Каті ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(45deg,#ff9ecb,#ff4fa3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    animation: fade 3s;
+}
+
+h1{
+    font-size:50px;
+    animation: pulse 2s infinite;
+}
+
+p{
+    font-size:22px;
+}
+
+.heart{
+    position:absolute;
+    color:#ff2a7f;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fade{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+
+@keyframes fall{
+    0%{transform:translateY(-100px)}
+    100%{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>З 8 Березня, Катю ❤️</h1>
+
+<p>
+Моя зірочка, моя квіточка, моя кицюня 🌸<br><br>
+
+Я дуже щасливий що ти в мене є.<br>
+Дякую за всі моменти які ми пережили разом.<br><br>
+
+Ти найкраща дівчина у світі ❤️<br>
+
+Люблю тебе безмежно.
+</p>
+
+</div>
+
+<script>
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*40)+"px";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
